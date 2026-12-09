@@ -304,6 +304,19 @@ export default function App() {
     }
   }, [loadSnapshot, pushAlert]);
 
+  const handleStepTick = useCallback(async () => {
+    setBusyAction(true);
+    setError('');
+    try {
+      await postAction('/api/tick');
+      await loadSnapshot();
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusyAction(false);
+    }
+  }, [loadSnapshot]);
+
   const handleTriggerIncident = useCallback(
     async (preset) => {
       setIncidents((prev) => [
@@ -464,6 +477,7 @@ export default function App() {
                 onTriggerFlood={handleTriggerFlood}
                 onClearFlood={handleClearFlood}
                 onScanWeather={handleScanWeather}
+                onStepTick={handleStepTick}
                 onTriggerIncident={handleTriggerIncident}
                 onRunGuidedDemo={handleRunGuidedDemo}
                 onClearIncidents={() => setIncidents([])}

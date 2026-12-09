@@ -21,6 +21,9 @@ frontend/dist/
 frontend/.vite/
 *.local
 
+# Deployment / Vercel
+.vercel/
+
 # OS / Editor
 .DS_Store
 Thumbs.db

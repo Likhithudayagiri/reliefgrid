@@ -16,6 +16,7 @@ import {
   Send,
   ShieldCheck,
   Sparkles,
+  StepForward,
   Waves,
   WifiOff,
   X,
@@ -44,6 +45,7 @@ export default function HeaderBar({
   onTriggerFlood,
   onClearFlood,
   onScanWeather,
+  onStepTick = () => {},
   onTriggerIncident = () => {},
   onRunGuidedDemo = () => {},
   onClearIncidents = () => {},
@@ -547,6 +549,15 @@ export default function HeaderBar({
               >
                 <CloudRain className="h-3.5 w-3.5 text-sky-300" aria-hidden="true" />
                 <span>Scan weather</span>
+              </button>
+              <button
+                type="button"
+                onClick={onStepTick}
+                disabled={busyAction}
+                className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-3 text-xs font-bold text-slate-100 transition hover:bg-slate-700 disabled:opacity-55"
+              >
+                <StepForward className="h-3.5 w-3.5 text-teal-300" aria-hidden="true" />
+                <span>Step Tick</span>
               </button>
               <button
                 type="button"
