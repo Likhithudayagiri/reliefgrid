@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: #050811;
+    color: #f1f5f9;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 3px solid #38bdf8;
+    outline-offset: 2px;
+  }
+}
+
+/* Skip link for keyboard accessibility */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 3000;
+  background: #2563eb;
+  color: #ffffff;
+  padding: 0.65rem 1.1rem;
+  border-radius: 0.65rem;
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-decoration: none;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+  outline: 3px solid #facc15;
+  outline-offset: 2px;
+}
+
+/* Enterprise EOC dark tactical tile filter (CSP safe, no external tile change) */
+.eoc-map .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(195deg) brightness(88%) contrast(94%) saturate(75%);
+}
+
+.eoc-map .leaflet-control-attribution {
+  background: rgba(15, 23, 42, 0.85) !important;
+  color: #cbd5e1 !important;
+}
+
+.eoc-map .leaflet-control-attribution a {
+  color: #93c5fd !important;
+}
+
+/* Custom Leaflet entity markers */
+.rg-marker {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffffff;
+  border: 2px solid #f8fafc;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
+}
+
+.rg-marker-supplier {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+}
+
+.rg-marker-camp {
+  background: linear-gradient(135deg, #10b981, #047857);
+}
+
+.rg-marker-vehicle {
+  background: linear-gradient(135deg, #f59e0b, #b45309);
+  border-radius: 0.45rem;
+}
+
+.rg-marker-vehicle.idle {
+  background: linear-gradient(135deg, #64748b, #334155);
+}
+
+/* Re-route SVG polyline animations */
+@keyframes fadeOldRoute {
+  from {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes drawNewRoute {
+  from {
+    stroke-dashoffset: 360;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.route-old-fade {
+  animation: fadeOldRoute 1.2s ease-out forwards;
+}
+
+.route-new-draw {
+  stroke-dasharray: 12 6;
+  animation: drawNewRoute 1s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .route-old-fade,
+  .route-new-draw,
+  .animate-spin,
+  .animate-pulse {
+    animation: none !important;
+    transition: none !important;
+  }
+}
