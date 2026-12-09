@@ -30,6 +30,40 @@ DEMO_FLOOD_HAZARD = Hazard(
     active=True,
 )
 
+# Demo landslide polygon cutting MC Road South (perumbavoor <-> muvattupuzha) ONLY.
+DEMO_LANDSLIDE_HAZARD = Hazard(
+    id="haz_perumbavoor_landslide",
+    name="Eastern Corridor Landslide (MC Road South)",
+    kind="landslide",
+    coordinates=[
+        (10.045, 76.515),
+        (10.045, 76.540),
+        (10.062, 76.540),
+        (10.062, 76.515),
+    ],
+    active=True,
+)
+
+# Demo seismic span damage polygon cutting Paravur-Aluva Link ONLY.
+DEMO_EARTHQUAKE_HAZARD = Hazard(
+    id="haz_paravur_seismic",
+    name="Seismic Span Damage (Paravur-Aluva Link)",
+    kind="earthquake",
+    coordinates=[
+        (10.115, 76.280),
+        (10.115, 76.305),
+        (10.130, 76.305),
+        (10.130, 76.280),
+    ],
+    active=True,
+)
+
+SCENARIO_HAZARDS: dict[str, Hazard] = {
+    "flood": DEMO_FLOOD_HAZARD,
+    "landslide": DEMO_LANDSLIDE_HAZARD,
+    "earthquake": DEMO_EARTHQUAKE_HAZARD,
+}
+
 
 def build_seed_nodes() -> dict[str, Node]:
     """Return the 9 regional towns/junctions along the Kochi-Periyar corridor."""

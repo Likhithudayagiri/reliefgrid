@@ -10,6 +10,7 @@ import {
   GitFork,
   Navigation,
   Package,
+  Play,
   Radio,
   Search,
   Send,
@@ -44,6 +45,7 @@ export default function HeaderBar({
   onClearFlood,
   onScanWeather,
   onTriggerIncident = () => {},
+  onRunGuidedDemo = () => {},
   onClearIncidents = () => {},
   onOpenCommandPalette = () => {},
   notifications = [],
@@ -290,22 +292,33 @@ export default function HeaderBar({
               Monitor → Plan → Dispatch → Re-Plan resilient relief convoys
             </p>
           </div>
-          {weather && (
-            <span
-              role="status"
-              className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-bold ${
-                weather.heavy_rain
-                  ? 'border-red-500/60 bg-red-950/90 text-red-100'
-                  : 'border-sky-500/50 bg-sky-950/80 text-sky-100'
-              }`}
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              disabled={busyAction}
+              onClick={onRunGuidedDemo}
+              className="inline-flex items-center gap-1.5 rounded-full border border-teal-400/40 bg-teal-700/80 px-3.5 py-1.5 text-xs font-bold text-white shadow transition hover:bg-teal-600 disabled:opacity-55"
             >
-              <CloudRain className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>
-                Rain: {weather.precipitation_mm} mm
-                {weather.heavy_rain ? ' (Heavy rain alert)' : ' (Normal)'}
+              <Play className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Run 60s Demo</span>
+            </button>
+            {weather && (
+              <span
+                role="status"
+                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-bold ${
+                  weather.heavy_rain
+                    ? 'border-red-500/60 bg-red-950/90 text-red-100'
+                    : 'border-sky-500/50 bg-sky-950/80 text-sky-100'
+                }`}
+              >
+                <CloudRain className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>
+                  Rain: {weather.precipitation_mm} mm
+                  {weather.heavy_rain ? ' (Heavy rain alert)' : ' (Normal)'}
+                </span>
               </span>
-            </span>
-          )}
+            )}
+          </div>
         </div>
 
         {/* KPI Cards */}

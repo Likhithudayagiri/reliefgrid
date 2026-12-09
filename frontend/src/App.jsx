@@ -51,6 +51,7 @@ export default function App() {
   const [notifications, setNotifications] = useState([]);
   const [toasts, setToasts] = useState([]);
   const toastTimersRef = useRef(new Map());
+  const demoTimerRef = useRef(0);
 
   const dismissToast = useCallback((id) => {
     const tid = toastTimersRef.current.get(id);
@@ -81,6 +82,7 @@ export default function App() {
   useEffect(() => {
     const timers = toastTimersRef.current;
     return () => {
+      if (demoTimerRef.current) clearTimeout(demoTimerRef.current);
       timers.forEach((tid) => clearTimeout(tid));
       timers.clear();
     };
@@ -310,6 +312,22 @@ export default function App() {
       ]);
       if (preset.triggersBackendFlood) {
         await handleTriggerFlood();
+      } else if (preset.backendHazardKind) {
+        setBusyAction(true);
+        try {
+          await postAction(`/api/scenario/hazard/${preset.backendHazardKind}`);
+          await loadSnapshot();
+          pushAlert(
+            `${preset.label} Corridor Cut`,
+            preset.summary,
+            preset.severity === 'critical' ? 'danger' : 'info',
+            preset.severity === 'critical' ? 'critical' : 'normal'
+          );
+        } catch (err) {
+          setError(err.message);
+        } finally {
+          setBusyAction(false);
+        }
       } else if (preset.triggersBackendWeather) {
         await handleScanWeather();
       } else {
@@ -321,8 +339,39 @@ export default function App() {
         );
       }
     },
-    [handleTriggerFlood, handleScanWeather, pushAlert]
+    [handleTriggerFlood, handleScanWeather, loadSnapshot, pushAlert]
   );
+
+  const handleRunGuidedDemo = useCallback(async () => {
+    setActiveView('command');
+    setBusyAction(true);
+    setError('');
+    try {
+      const res = await submitSupplyRequest({
+        camp_id: 'camp_aluva',
+        item: 'medicine',
+        quantity: 200,
+        urgency: 4,
+      });
+      await loadSnapshot();
+      const firstId = res?.orders?.[0]?.id || null;
+      if (firstId) setHighlightedOrderId(firstId);
+      pushAlert(
+        'Guided Demo Step 1/2',
+        'Dispatched 200 medicine to Aluva via NH544. Triggering Periyar flood in 2s...',
+        'info',
+        'normal'
+      );
+      if (demoTimerRef.current) clearTimeout(demoTimerRef.current);
+      demoTimerRef.current = setTimeout(() => {
+        handleTriggerFlood();
+      }, 2200);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusyAction(false);
+    }
+  }, [loadSnapshot, pushAlert, handleTriggerFlood]);
 
   const handleRecommendationAction = useCallback(
     (rec) => {
@@ -416,6 +465,7 @@ export default function App() {
                 onClearFlood={handleClearFlood}
                 onScanWeather={handleScanWeather}
                 onTriggerIncident={handleTriggerIncident}
+                onRunGuidedDemo={handleRunGuidedDemo}
                 onClearIncidents={() => setIncidents([])}
                 onOpenCommandPalette={() => setPaletteOpen(true)}
                 notifications={notifications}

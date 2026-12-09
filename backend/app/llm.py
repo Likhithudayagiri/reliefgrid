@@ -105,3 +105,7 @@ class GeminiNarrator:
             f"from {facts['old_distance_km']} km to {facts['new_distance_km']} km "
             f"via {facts['hop_count']} safe hops (ETA {facts['eta_minutes']} min)."
         )
+
+    def close(self) -> None:
+        """Release background thread pool resources cleanly on shutdown."""
+        self._executor.shutdown(wait=False)

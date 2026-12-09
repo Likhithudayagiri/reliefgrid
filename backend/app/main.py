@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import logging
 from contextlib import asynccontextmanager
+from enum import Enum
 from pathlib import Path
 from typing import AsyncIterator
 
@@ -24,11 +25,19 @@ from app.security import (
     SlidingWindowRateLimiter,
     verify_reset_token,
 )
-from app.seed import DEMO_FLOOD_HAZARD
+from app.seed import DEMO_FLOOD_HAZARD, SCENARIO_HAZARDS
 from app.weather import WeatherClient
 from app.world import World
 
 _LOGGER = get_logger("reliefgrid.api")
+
+
+class ScenarioHazardKind(str, Enum):
+    """Supported preset scenario hazard identifiers."""
+
+    FLOOD = "flood"
+    LANDSLIDE = "landslide"
+    EARTHQUAKE = "earthquake"
 
 
 def _client_ip(request: Request) -> str:
@@ -86,6 +95,7 @@ def create_app(
             stop_event.set()
             if tick_task is not None:
                 await tick_task
+            llm_narrator.close()
 
     app = FastAPI(
         title="ReliefGrid Emergency Logistics Swarm",
@@ -203,6 +213,19 @@ def create_app(
         blocked = orchestrator.trigger_hazard(DEMO_FLOOD_HAZARD)
         return {
             "hazard_id": DEMO_FLOOD_HAZARD.id,
+            "blocked_edges": sorted(blocked),
+            "state_version": world.version,
+        }
+
+    @app.post("/api/scenario/hazard/{hazard_kind}")
+    def trigger_preset_hazard(
+        hazard_kind: ScenarioHazardKind, request: Request
+    ) -> dict[str, object]:
+        _enforce_rate_limit(request)
+        hazard = SCENARIO_HAZARDS[hazard_kind.value]
+        blocked = orchestrator.trigger_hazard(hazard)
+        return {
+            "hazard_id": hazard.id,
             "blocked_edges": sorted(blocked),
             "state_version": world.version,
         }

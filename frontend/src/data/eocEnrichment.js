@@ -72,9 +72,9 @@ export const SUPPLIER_PROFILES = {
 export const INCIDENT_PRESETS = [
   { id: 'flood', label: 'Flood', severity: 'critical', triggersBackendFlood: true, summary: 'Periyar River overflow cutting NH544 Aluva Bridge corridor.' },
   { id: 'cyclone', label: 'Cyclone', severity: 'critical', triggersBackendWeather: true, summary: 'Coastal cyclonic squall warning (72 km/h gusts) near Kochi Port.' },
-  { id: 'earthquake', label: 'Earthquake', severity: 'critical', summary: 'M4.4 tremor reported along Periyar fault; structural bridge checks active.' },
+  { id: 'earthquake', label: 'Earthquake', severity: 'critical', backendHazardKind: 'earthquake', summary: 'M4.4 tremor reported along Periyar fault; Paravur-Aluva bridge span closed.' },
   { id: 'bridge_collapse', label: 'Bridge Collapse', severity: 'critical', triggersBackendFlood: true, summary: 'Span damage detected on NH544 crossing; heavy vehicles diverted.' },
-  { id: 'landslide', label: 'Landslide', severity: 'warning', summary: 'Slope instability along Perumbavoor eastern hill approach.' },
+  { id: 'landslide', label: 'Landslide', severity: 'warning', backendHazardKind: 'landslide', summary: 'Slope instability cutting MC Road South between Perumbavoor & Muvattupuzha.' },
   { id: 'fire', label: 'Fire', severity: 'critical', summary: 'Industrial warehouse thermal anomaly near Kakkanad logistics sector.' },
   { id: 'medical_emergency', label: 'Medical Emergency', severity: 'critical', summary: 'Acute triage surge at Aluva & Paravur camps; medicine prioritized.' },
   { id: 'chemical_spill', label: 'Chemical Spill', severity: 'warning', summary: 'Containment perimeter around Kochi Port industrial berth.' },

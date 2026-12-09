@@ -220,4 +220,24 @@ describe('App accessibility landmarks and initial load', () => {
     expect(screen.getByRole('button', { name: /Markdown \(\.md\)/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Download JSON/i })).toBeInTheDocument();
   });
+
+  it('supports CommandPalette keyboard navigation and Run 60s Demo button', async () => {
+    render(<App />);
+    await waitFor(() => {
+      expect(screen.getByRole('banner')).toBeInTheDocument();
+    });
+
+    expect(screen.getByRole('button', { name: /Run 60s Demo/i })).toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
+    const searchInput = screen.getByLabelText(/global search input/i);
+    fireEvent.change(searchInput, { target: { value: 'Weather' } });
+    fireEvent.keyDown(searchInput, { key: 'ArrowDown' });
+    fireEvent.keyDown(searchInput, { key: 'ArrowUp' });
+    fireEvent.keyDown(searchInput, { key: 'Enter' });
+
+    expect(
+      await screen.findByText(/Live Weather & Monsoon Radar Intelligence/i)
+    ).toBeInTheDocument();
+  });
 });

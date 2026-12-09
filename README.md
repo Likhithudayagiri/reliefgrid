@@ -42,7 +42,35 @@ flowchart LR
 
 ---
 
-## 4. Google Services Used
+## 4. Tech Stack & Folder Structure
+
+- **Backend:** Python 3.12, FastAPI, Pydantic v2, Shapely, `httpx`, `google-genai`, `uvicorn`
+- **Frontend:** React 18, Vite, Tailwind CSS v4, `@fontsource/inter`, `lucide-react`, Leaflet + OpenStreetMap tiles
+- **Testing:** `pytest` (19 backend unit/integration tests) & `vitest` + `@testing-library/react` (7 frontend tests)
+
+```text
+RELIEFGRID/
+├── Dockerfile
+├── README.md
+├── backend/
+│   ├── app/
+│   │   ├── agents/          # Orchestrator, Hazard, Inventory, Fleet, Routing, Dispatch
+│   │   ├── main.py          # FastAPI REST, SSE (/api/stream), security middleware
+│   │   ├── routing.py       # Haversine, Shapely intersection, hazard-free Dijkstra
+│   │   ├── llm.py           # Gemini Flash narrator (6s timeout + fallback)
+│   │   ├── weather.py       # Open-Meteo 5-min cached rainfall scanner
+│   │   └── world.py         # Lock-guarded in-memory World state
+│   └── tests/               # pytest unit + integration suite
+└── frontend/
+    └── src/
+        ├── components/      # SidebarNav, HeaderBar, OrdersPanel, MapView, AgentLog, CommandPalette, ErrorBoundary
+        ├── views/           # Lazy-loaded Agents, Fleet, Suppliers, Analytics, Weather, Replay, Reports
+        └── utils/           # NL mission parser, report generators, formatters
+```
+
+---
+
+## 5. Google Services Used
 
 | Google Service | Where It Is Used | Why It Is Used |
 | --- | --- | --- |

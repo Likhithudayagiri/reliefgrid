@@ -181,3 +181,14 @@ def test_sse_stream_emits_initial_state_and_agent_events() -> None:
             data_line = next(l for l in lines if l.startswith("data: "))
             parsed = json.loads(data_line.removeprefix("data: "))
             assert parsed["simulated"] is True
+
+
+def test_preset_hazard_landslide_blocks_mc_road_and_rejects_invalid_kind() -> None:
+    app = create_app(settings=_make_settings())
+    with TestClient(app) as client:
+        res = client.post("/api/scenario/hazard/landslide")
+        assert res.status_code == 200
+        assert "road_perumbavoor_muvattupuzha" in res.json()["blocked_edges"]
+
+        bad = client.post("/api/scenario/hazard/meteor")
+        assert bad.status_code == 422
