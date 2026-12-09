@@ -6,9 +6,5 @@
     "api/index.py": {
       "includeFiles": "backend/app/**"
     }
-  },
-  "rewrites": [
-    { "source": "/health", "destination": "/api/index" },
-    { "source": "/api/(.*)", "destination": "/api/index" }
-  ]
+  }
 }
